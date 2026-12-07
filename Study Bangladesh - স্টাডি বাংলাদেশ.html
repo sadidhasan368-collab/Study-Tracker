@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Bangladesh | সহজ ভাষায় পড়াশোনার নোট ও রিসোর্স</title>
+    <!-- Google Fonts: Hind Siliguri & Noto Sans Bengali for crisp Bengali typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Hind Siliguri"', '"Noto Sans Bengali"', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        },
+                        tealAccent: {
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #475569;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-indigo-500 selection:text-white">
+
+    <!-- Toast Notification Banner (Replaces alert) -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 dark:bg-indigo-600 text-white px-5 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-sm sm:text-base font-medium">
+            <span id="toast-icon">✅</span>
+            <span id="toast-message">বার্তা এখানে দেখাবে</span>
+        </div>
+    </div>
+
+    <!-- Header / Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Brand Logo & Title -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-indigo-600 to-teal-500 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white">Study Bangladesh</span>
+                        </div>
+                        <p class="text-xs text-indigo-600 dark:text-teal-400 font-medium hidden sm:block">সহজ ভাষায় পড়াশোনার নোট ও রিসোর্স</p>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-6 text-base font-medium">
+                    <a href="#home" class="text-slate-600 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400 transition-colors">হোম</a>
+                    <a href="#subjects" class="text-slate-600 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400 transition-colors">বিষয়সমূহ</a>
+                    <a href="#notes-section" class="text-slate-600 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400 transition-colors">নোট খুঁজুন</a>
+                    <a href="#study-timer" class="text-slate-600 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400 transition-colors">স্টাডি টাইমার</a>
+                    <a href="#about" class="text-slate-600 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400 transition-colors">সম্পর্কে</a>
+                </nav>
+
+                <!-- Action Buttons: Add Note & Theme Toggle -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button onclick="openAddNoteModal()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl text-sm sm:text-base font-semibold shadow-sm hover:shadow transition-all flex items-center gap-1.5">
+                        <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path>
+                        </svg>
+                        <span>নতুন নোট যোগ করুন</span>
+                    </button>
+
+                    <!-- Dark/Light Theme Toggle -->
+                    <button id="theme-toggle" aria-label="থিম পরিবর্তন করুন" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-300 transition-colors">
+                        <!-- Sun Icon (shown in dark mode) -->
+                        <svg id="sun-icon" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                        </svg>
+                        <!-- Moon Icon (shown in light mode) -->
+                        <svg id="moon-icon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Navigation Strip -->
+            <div class="flex md:hidden items-center justify-around py-2.5 border-t border-slate-100 dark:border-slate-800 text-sm font-medium overflow-x-auto gap-4">
+                <a href="#home" class="whitespace-nowrap text-slate-600 dark:text-slate-300 hover:text-indigo-600">হোম</a>
+                <a href="#subjects" class="whitespace-nowrap text-slate-600 dark:text-slate-300 hover:text-indigo-600">বিষয়সমূহ</a>
+                <a href="#notes-section" class="whitespace-nowrap text-slate-600 dark:text-slate-300 hover:text-indigo-600">নোট খুঁজুন</a>
+                <a href="#study-timer" class="whitespace-nowrap text-slate-600 dark:text-slate-300 hover:text-indigo-600">টাইমার</a>
+                <a href="#about" class="whitespace-nowrap text-slate-600 dark:text-slate-300 hover:text-indigo-600">সম্পর্কে</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative overflow-hidden pt-10 pb-14 sm:pt-16 sm:pb-20 bg-gradient-to-b from-indigo-50/80 via-white to-slate-50 dark:from-slate-900 dark:via-slate-950 dark:to-slate-950">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 mb-6">
+                <span>🇧🇩</span> বাংলাদেশের শিক্ষার্থীদের জন্য ফ্রি স্টাডি প্ল্যাটফর্ম
+            </span>
+            <h1 class="text-3xl sm:text-5xl font-bold text-slate-900 dark:text-white leading-tight mb-5">
+                তোমার পড়াশোনা হোক <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-teal-500 dark:from-indigo-400 dark:to-teal-300">আরও সহজ ও গোছানো</span>
+            </h1>
+            <p class="text-base sm:text-xl text-slate-600 dark:text-slate-300 max-w-2xl mx-auto mb-8 leading-relaxed">
+                বিজ্ঞান, আইসিটি ও অন্যান্য বিষয়ের অধ্যায়ভিত্তিক হ্যান্ডনোট, গুরুত্বপূর্ণ সূত্র এবং পরীক্ষার প্রস্তুতির সেরা ঠিকানা।
+            </p>
+
+            <!-- Live Search Bar -->
+            <div class="max-w-2xl mx-auto relative">
+                <div class="flex items-center bg-white dark:bg-slate-900 rounded-2xl shadow-lg border border-slate-200 dark:border-slate-700 p-1.5 sm:p-2 focus-within:ring-2 focus-within:ring-indigo-500 transition-all">
+                    <div class="pl-3 pr-2 text-slate-400">
+                        <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </div>
+                    <input 
+                        type="text" 
+                        id="search-input" 
+                        placeholder="অধ্যায়ের নাম, বিষয় বা টপিক লিখে খুঁজুন (যেমন: ভেক্টর, HTML, কোষ)..." 
+                        class="w-full bg-transparent text-slate-800 dark:text-white placeholder-slate-400 focus:outline-none text-sm sm:text-base py-2"
+                    >
+                    <button id="clear-search-btn" onclick="clearSearch()" class="hidden px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-white">
+                        মুছুন
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="grid grid-cols-3 gap-3 sm:gap-6 max-w-xl mx-auto mt-10 pt-6 border-t border-slate-200/70 dark:border-slate-800">
+                <div>
+                    <p id="total-notes-count" class="text-xl sm:text-2xl font-bold text-indigo-600 dark:text-indigo-400">৬+</p>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">অধ্যায়ভিত্তিক নোট</p>
+                </div>
+                <div>
+                    <p class="text-xl sm:text-2xl font-bold text-teal-600 dark:text-teal-400">৬টি</p>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">গুরুত্বপূর্ণ বিষয়</p>
+                </div>
+                <div>
+                    <p class="text-xl sm:text-2xl font-bold text-indigo-600 dark:text-indigo-400">১০০%</p>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">ফ্রি ও অফলাইন সেভ</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Subject Filter & Categories -->
+    <section id="subjects" class="py-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <span>📚</span> বিষয়ভিত্তিক বিভাগ
+            </h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400">যেকোনো বিষয় নির্বাচন করে নোট ফিল্টার করুন</p>
+        </div>
+
+        <div id="subject-filters" class="flex flex-wrap gap-2.5 sm:gap-3">
+            <!-- Filter buttons injected via JS -->
+        </div>
+    </section>
+
+    <!-- Study Notes Grid Section -->
+    <section id="notes-section" class="py-6 pb-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between mb-6">
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <span>📝</span> অধ্যায়ভিত্তিক নোটসমূহ
+                <span id="filtered-count-badge" class="ml-2 text-xs sm:text-sm font-semibold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-900/60 dark:text-indigo-300">৬টি নোট</span>
+            </h2>
+        </div>
+
+        <!-- Notes Cards Container -->
+        <div id="notes-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Note cards will be rendered dynamically here -->
+        </div>
+
+        <!-- Empty State (Shown when search/filter finds nothing) -->
+        <div id="empty-state" class="hidden text-center py-16 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800">
+            <div class="text-5xl mb-4">🔍</div>
+            <h3 class="text-xl font-bold text-slate-800 dark:text-white mb-2">দুঃখিত, কোনো নোট পাওয়া যায়নি!</h3>
+            <p class="text-slate-500 dark:text-slate-400 max-w-md mx-auto mb-6">অন্য কোনো শব্দ দিয়ে খুঁজে দেখুন অথবা নিজেই একটি নতুন নোট যোগ করুন।</p>
+            <button onclick="resetFilters()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold transition-colors">
+                সব নোট দেখুন
+            </button>
+        </div>
+    </section>
+
+    <!-- Pomodoro Study Timer & Quick Tips Section -->
+    <section id="study-timer" class="py-12 bg-indigo-50/60 dark:bg-slate-900/60 border-y border-slate-200 dark:border-slate-800">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <!-- Pomodoro Timer Card -->
+                <div class="lg:col-span-6 bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 shadow-md border border-slate-200 dark:border-slate-800 text-center">
+                    <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-teal-100 text-teal-800 dark:bg-teal-900/50 dark:text-teal-300 mb-3">
+                        ⏱️ ফোকাস টুল
+                    </span>
+                    <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-1">পোমোডোরো স্টাডি টাইমার</h3>
+                    <p id="timer-mode-label" class="text-sm text-slate-500 dark:text-slate-400 mb-6">মনোযোগ দিয়ে পড়াশোনার সময় (২৫ মিনিট)</p>
+
+                    <!-- Timer Mode Switcher -->
+                    <div class="flex justify-center gap-2 mb-6">
+                        <button onclick="setTimerMode('study')" id="btn-mode-study" class="px-4 py-1.5 rounded-xl text-sm font-semibold bg-indigo-600 text-white transition-colors">
+                            পড়া (২৫ মি.)
+                        </button>
+                        <button onclick="setTimerMode('break')" id="btn-mode-break" class="px-4 py-1.5 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 transition-colors">
+                            বিরতি (৫ মি.)
+                        </button>
+                    </div>
+
+                    <!-- Countdown Display -->
+                    <div class="text-5xl sm:text-6xl font-bold tracking-wider text-slate-900 dark:text-white my-6 font-mono" id="timer-display">
+                        25:00
+                    </div>
+
+                    <!-- Timer Controls -->
+                    <div class="flex items-center justify-center gap-3">
+                        <button onclick="toggleTimer()" id="timer-start-btn" class="px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold shadow-sm transition-all flex items-center gap-2">
+                            <span>▶ শুরু করুন</span>
+                        </button>
+                        <button onclick="resetTimer()" class="px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold transition-colors">
+                            রিসেট
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Study Tips & About Info -->
+                <div id="about" class="lg:col-span-6 space-y-5">
+                    <h3 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+                        কেন ব্যবহার করবে <span class="text-indigo-600 dark:text-indigo-400">Study Bangladesh</span>?
+                    </h3>
+                    <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                        পরীক্ষার আগে পুরো বই রিভিশন দেওয়া অনেক সময় কঠিন হয়ে পড়ে। তাই প্রতিটি অধ্যায়ের মূল সূত্র, সংজ্ঞা ও গুরুত্বপূর্ণ পয়েন্টগুলো এক জায়গায় গুছিয়ে রাখার জন্যই আমাদের এই উদ্যোগ।
+                    </p>
+                    <ul class="space-y-3 text-slate-700 dark:text-slate-300">
+                        <li class="flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-teal-100 dark:bg-teal-900/50 text-teal-600 dark:text-teal-300 flex items-center justify-center text-sm font-bold shrink-0 mt-0.5">✓</span>
+                            <span><strong>সহজ বাংলা উপস্থাপনা:</strong> জটিল বিষয়গুলো পয়েন্ট আকারে সহজ ভাষায় সাজানো।</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-teal-100 dark:bg-teal-900/50 text-teal-600 dark:text-teal-300 flex items-center justify-center text-sm font-bold shrink-0 mt-0.5">✓</span>
+                            <span><strong>নিজের নোট সংরক্ষণ:</strong> "নতুন নোট যোগ করুন" বাটনে ক্লিক করে নিজের তৈরি নোটও এখানে সেভ করে রাখতে পারবে।</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-teal-100 dark:bg-teal-900/50 text-teal-600 dark:text-teal-300 flex items-center justify-center text-sm font-bold shrink-0 mt-0.5">✓</span>
+                            <span><strong>রাতের পড়ায় ডার্ক মোড:</strong> চোখের আরামের জন্য উপরে থাকা চাঁদ/সূর্য আইকন দিয়ে ডার্ক মোড চালু করা যায়।</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="text-center md:text-left">
+                    <h4 class="text-lg font-bold text-slate-900 dark:text-white">Study Bangladesh | স্টাডি বাংলাদেশ</h4>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 italic">
+                        "জ্ঞানের চেয়ে কল্পনাশক্তি অনেক বেশি শক্তিশালী — নিয়মিত পড়ো, নতুন কিছু শেখো।"
+                    </p>
+                </div>
+                <div class="flex flex-wrap justify-center gap-5 text-sm font-medium text-slate-600 dark:text-slate-400">
+                    <a href="#home" class="hover:text-indigo-600 dark:hover:text-indigo-400">হোম</a>
+                    <a href="#subjects" class="hover:text-indigo-600 dark:hover:text-indigo-400">বিষয়সমূহ</a>
+                    <a href="#notes-section" class="hover:text-indigo-600 dark:hover:text-indigo-400">নোটসমূহ</a>
+                    <button onclick="openAddNoteModal()" class="hover:text-indigo-600 dark:hover:text-indigo-400">নোট যোগ করুন</button>
+                </div>
+            </div>
+            <div class="mt-8 pt-6 border-t border-slate-100 dark:border-slate-900 text-center text-xs sm:text-sm text-slate-400">
+                © ২০২৬ Study Bangladesh। বাংলাদেশের সকল শিক্ষার্থীর জন্য ভালোবাসা সহকারে নির্মিত।
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= MODALS ================= -->
+
+    <!-- 1. Read Note Modal (Distraction-Free Reader) -->
+    <div id="read-note-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-3xl max-h-[90vh] rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-700 flex flex-col overflow-hidden animate-fadeIn">
+            <!-- Modal Header -->
+            <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-4 bg-slate-50/70 dark:bg-slate-800/50">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span id="modal-note-subject" class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-700 dark:bg-indigo-900/70 dark:text-indigo-300">বিষয়</span>
+                    <span id="modal-note-level" class="px-3 py-1 rounded-full text-xs font-semibold bg-teal-100 text-teal-800 dark:bg-teal-900/60 dark:text-teal-300">শ্রেণি</span>
+                </div>
+                <button onclick="closeReadModal()" class="p-2 rounded-xl text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors" aria-label="বন্ধ করুন">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Modal Body (Scrollable Note Content) -->
+            <div class="p-6 sm:p-8 overflow-y-auto space-y-5 flex-1">
+                <div>
+                    <h3 id="modal-note-title" class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white leading-snug">নোটের শিরোনাম</h3>
+                    <p id="modal-note-date" class="text-xs sm:text-sm text-slate-400 mt-1">তারিখ</p>
+                </div>
+                
+                <div id="modal-note-content" class="prose dark:prose-invert max-w-none text-slate-700 dark:text-slate-200 text-base sm:text-lg leading-relaxed space-y-4">
+                    <!-- Full note HTML content rendered here -->
+                </div>
+            </div>
+
+            <!-- Modal Footer Actions -->
+            <div class="px-6 py-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 flex flex-wrap items-center justify-between gap-3">
+                <button onclick="copyCurrentNote()" class="px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm sm:text-base font-semibold transition-colors flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                    </svg>
+                    <span>নোট কপি করুন</span>
+                </button>
+                <button onclick="closeReadModal()" class="px-5 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-sm sm:text-base font-semibold transition-colors">
+                    বন্ধ করুন
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Add New Note Modal -->
+    <div id="add-note-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-2xl max-h-[92vh] rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-700 flex flex-col overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                <h3 class="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <span>✍️</span> নতুন পড়াশোনার নোট যোগ করুন
+                </h3>
+                <button onclick="closeAddNoteModal()" class="p-2 rounded-xl text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <form id="add-note-form" onsubmit="handleAddNoteSubmit(event)" class="p-6 overflow-y-auto space-y-4">
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">নোটের শিরোনাম বা অধ্যায় *</label>
+                    <input type="text" id="note-title-input" required placeholder="যেমন: পদার্থবিজ্ঞান: নিউটনের গতিসূত্র" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">বিষয় নির্বাচন করুন *</label>
+                        <select id="note-subject-input" required class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <option value="পদার্থবিজ্ঞান">পদার্থবিজ্ঞান</option>
+                            <option value="রসায়ন">রসায়ন</option>
+                            <option value="জীববিজ্ঞান">জীববিজ্ঞান</option>
+                            <option value="উচ্চতর গণিত">উচ্চতর গণিত</option>
+                            <option value="তথ্য ও যোগাযোগ প্রযুক্তি">তথ্য ও যোগাযোগ প্রযুক্তি (ICT)</option>
+                            <option value="বাংলা ও ইংরেজি">বাংলা ও ইংরেজি</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">শ্রেণি / পর্যায় *</label>
+                        <input type="text" id="note-level-input" required value="একাদশ-দ্বাদশ শ্রেণি (HSC)" placeholder="যেমন: নবম-দশম শ্রেণি (SSC)" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">সংক্ষিপ্ত বিবরণ *</label>
+                    <input type="text" id="note-summary-input" required placeholder="নোটটি কী বিষয়ে তা ১-২ লাইনে লিখুন..." class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">বিস্তারিত নোট (সূত্র, সংজ্ঞা বা পয়েন্টসমূহ) *</label>
+                    <textarea id="note-content-input" rows="6" required placeholder="এখানে তোমার নোটের বিস্তারিত লেখা, গুরুত্বপূর্ণ সূত্র বা পয়েন্টগুলো লিখো..." class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                </div>
+
+                <div class="pt-2 flex items-center justify-end gap-3">
+                    <button type="button" onclick="closeAddNoteModal()" class="px-5 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-semibold transition-colors">
+                        বাতিল
+                    </button>
+                    <button type="submit" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold shadow-sm transition-colors">
+                        নোট সেভ করুন
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // 1. Pre-loaded Rich Bengali Sample Study Notes
+        const defaultNotes = [
+            {
+                id: 'note-1',
+                subject: 'পদার্থবিজ্ঞান',
+                title: 'পদার্থবিজ্ঞান ১ম পত্র: ভেক্টর - গুরুত্বপূর্ণ সূত্রাবলি',
+                level: 'একাদশ-দ্বাদশ শ্রেণি (HSC)',
+                date: '৫ ডিসেম্বর, ২০২৬',
+                summary: 'ভেক্টর রাশির লব্ধি নির্ণয়, ডট গুণন, ক্রস গুণন এবং একক ভেক্টরের প্রয়োজনীয় সকল সূত্র এক নজরে।',
+                isCustom: false,
+                content: `
+                    <div class="bg-indigo-50 dark:bg-indigo-950/50 p-4 rounded-2xl border border-indigo-100 dark:border-indigo-900">
+                        <h4 class="font-bold text-indigo-800 dark:text-indigo-300 mb-2">📌 মূল ধারণা:</h4>
+                        <p>যে সকল ভৌত রাশিকে সম্পূর্ণরূপে প্রকাশ করার জন্য মান ও দিক উভয়ের প্রয়োজন হয়, তাদেরকে <strong>ভেক্টর রাশি</strong> বলে। যেমন: সরণ, বেগ, ত্বরণ, বল।</p>
+                    </div>
+                    <h4 class="font-bold text-lg text-slate-900 dark:text-white mt-4">১. সামান্তরিক সূত্র ও লব্ধি:</h4>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li>দুটি ভেক্টর <strong>P</strong> এবং <strong>Q</strong> পরস্পর α কোণে ক্রিয়া করলে লব্ধির মান: <strong>R = √(P² + Q² + 2PQ cosα)</strong></li>
+                        <li>লব্ধি R যদি P ভেক্টরের সাথে θ কোণ উৎপন্ন করে, তবে: <strong>tanθ = (Q sinα) / (P + Q cosα)</strong></li>
+                        <li>সর্বোচ্চ লব্ধি: <strong>R_max = P + Q</strong> (যখন α = 0°)</li>
+                        <li>সর্বনিম্ন লব্ধি: <strong>R_min = P ~ Q</strong> (যখন α = 180°)</li>
+                    </ul>
+                    <h4 class="font-bold text-lg text-slate-900 dark:text-white mt-4">২. স্কেলার (ডট) ও ভেক্টর (ক্রস) গুণন:</h4>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li><strong>ডট গুণন:</strong> A · B = AB cosθ (দুটি ভেক্টর লম্ব হওয়ার শর্ত: A · B = 0)</li>
+                        <li><strong>ক্রস গুণন:</strong> A × B = AB sinθ η̂ (দুটি ভেক্টর সমান্তরাল হওয়ার শর্ত: A × B = 0)</li>
+                        <li>একক ভেক্টর নির্ণয়: <strong>â = A / |A|</strong></li>
+                    </ul>
+                    <div class="bg-amber-50 dark:bg-amber-950/40 p-4 rounded-2xl border border-amber-200 dark:border-amber-900/60 mt-4">
+                        <p class="text-sm font-semibold text-amber-800 dark:text-amber-300">💡 পরীক্ষার টিপস: নদী ও নৌকার অঙ্কে স্রোতের বেগ এবং নৌকার বেগের মধ্যবর্তী কোণ সঠিকভাবে চিহ্নিত করলে লব্ধি বেগ ও সময় বের করা খুব সহজ হয়ে যায়।</p>
+                    </div>
+                `
+            },
+            {
+                id: 'note-2',
+                subject: 'তথ্য ও যোগাযোগ প্রযুক্তি',
+                title: 'তথ্য ও যোগাযোগ প্রযুক্তি: সংখ্যা পদ্ধতি ও ডিজিটাল ডিভাইস',
+                level: 'একাদশ-দ্বাদশ শ্রেণি (HSC)',
+                date: '৪ ডিসেম্বর, ২০২৬',
+                summary: 'বাইনারি, অক্টাল, ডেসিমেল ও হেক্সাডেসিমেল রূপান্তর এবং মৌলিক ও সার্বজনীন লজিক গেইটের সহজ ব্যাখ্যা।',
+                isCustom: false,
+                content: `
+                    <div class="bg-teal-50 dark:bg-teal-950/50 p-4 rounded-2xl border border-teal-100 dark:border-teal-900">
+                        <h4 class="font-bold text-teal-800 dark:text-teal-300 mb-2">🔢 সংখ্যা পদ্ধতির ভিত্তি (Base):</h4>
+                        <p>কোনো সংখ্যা পদ্ধতিতে ব্যবহৃত মোট মৌলিক অঙ্ক বা প্রতীকের সংখ্যাকে ঐ সংখ্যা পদ্ধতির <strong>ভিত্তি বা বেজ (Base)</strong> বলে।</p>
+                    </div>
+                    <h4 class="font-bold text-lg text-slate-900 dark:text-white mt-4">১. পজিশনাল সংখ্যা পদ্ধতি ৪ প্রকার:</h4>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li><strong>বাইনারি (Binary):</strong> ভিত্তি ২ (অঙ্ক: 0, 1)</li>
+                        <li><strong>অক্টাল (Octal):</strong> ভিত্তি ৮ (অঙ্ক: 0 থেকে 7)</li>
+                        <li><strong>ডেসিমেল (Decimal):</strong> ভিত্তি ১০ (অঙ্ক: 0 থেকে 9)</li>
+                        <li><strong>হেক্সাডেসিমেল (Hexadecimal):</strong> ভিত্তি ১৬ (0-9 এবং A=10, B=11, C=12, D=13, E=14, F=15)</li>
+                    </ul>
+                    <h4 class="font-bold text-lg text-slate-900 dark:text-white mt-4">২. লজিক গেইট (Logic Gates):</h4>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li><strong>মৌলিক গেইট ৩টি:</strong> AND (যৌক্তিক গুণ), OR (যৌক্তিক যোগ), NOT (পূরক)।</li>
+                        <li><strong>সার্বজনীন গেইট ২টি:</strong> NAND এবং NOR (এই দুটি গেইট দিয়ে যেকোনো মৌলিক গেইট ও সার্কিট তৈরি করা যায়)।</li>
+                        <li><strong>ডি-মরগ্যানের উপপাদ্য:</strong> (A + B)' = A' · B' এবং (A · B)' = A' + B'</li>
+                    </ul>
+                `
+            },
+            {
+                id: 'note-3',
+                subject: 'রসায়ন',
+                title: 'রসায়ন ১ম পত্র: গুণগত রসায়ন সংক্ষিপ্ত নোট',
+                level: 'একাদশ-দ্বাদশ শ্রেণি (HSC)',
+                date: '২ ডিসেম্বর, ২০২৬',
+                summary: 'কোয়ান্টাম সংখ্যা, আউফবাউ নীতি, হুন্ডের নিয়ম এবং দ্রাব্যতা গুণফল সংক্রান্ত গুরুত্বপূর্ণ তথ্যাবলি।',
+                isCustom: false,
+                content: `
+                    <h4 class="font-bold text-lg text-slate-900 dark:text-white">১. কোয়ান্টাম সংখ্যা (Quantum Numbers):</h4>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li><strong>প্রধান কোয়ান্টাম সংখ্যা (n):</strong> শক্তিস্তরের আকার নির্দেশ করে (n = 1, 2, 3...)।</li>
+                        <li><strong>সহকারী কোয়ান্টাম সংখ্যা (l):</strong> উপশক্তিস্তরের আকৃতি নির্দেশ করে (l = 0 থেকে n-1 পর্যন্ত)। যেমন: l=0 (s), l=1 (p), l=2 (d), l=3 (f)।</li>
+                        <li><strong>চৌম্বকীয় কোয়ান্টাম সংখ্যা (m):</strong> অরবিটালের ত্রিমাত্রিক বিন্যাস নির্দেশ করে (m = -l থেকে +l পর্যন্ত)।</li>
+                        <li><strong>স্পিন কোয়ান্টাম সংখ্যা (s):</strong> ইলেকট্রনের ঘূর্ণন দিক নির্দেশ করে (+½ এবং -½)।</li>
+                    </ul>
+                    <h4 class="font-bold text-lg text-slate-900 dark:text-white mt-4">২. ইলেকট্রন বিন্যাসের নীতিসমূহ:</h4>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li><strong>আউফবাউ নীতি:</strong> ইলেকট্রন সর্বপ্রথম নিম্নশক্তির অরবিটালে প্রবেশ করে এবং ক্রমান্বয়ে উচ্চশক্তির অরবিটালে যায়।</li>
+                        <li><strong>হুন্ডের নিয়ম:</strong> সমশক্তিসম্পন্ন অরবিটালগুলোতে ইলেকট্রনসমূহ সর্বাধিক সংখ্যায় অযুগ্ম বা বিজোড় অবস্থায় একমুখী স্পিনে প্রবেশ করে।</li>
+                    </ul>
+                `
+            },
+            {
+                id: 'note-4',
+                subject: 'জীববিজ্ঞান',
+                title: 'জীববিজ্ঞান ১ম পত্র: কোষ ও এর গঠন (প্রধান অঙ্গাণুসমূহ)',
+                level: 'নবম-দ্বাদশ শ্রেণি (SSC & HSC)',
+                date: '৩০ নভেম্বর, ২০২৬',
+                summary: 'মাইটোকন্ড্রিয়া, ক্লোরোপ্লাস্ট, রাইবোজোম ও নিউক্লিয়াসের গঠন এবং কাজের সহজ তুলনামূলক আলোচনা।',
+                isCustom: false,
+                content: `
+                    <div class="bg-emerald-50 dark:bg-emerald-950/40 p-4 rounded-2xl border border-emerald-100 dark:border-emerald-900">
+                        <p><strong>কোষ (Cell):</strong> জীবদেহের গঠন ও কাজের একককে কোষ বলে। রবার্ট হুক ১৬৬৫ সালে সর্বপ্রথম কোষ আবিষ্কার করেন।</p>
+                    </div>
+                    <h4 class="font-bold text-lg text-slate-900 dark:text-white mt-4">গুরুত্বপূর্ণ কোষীয় অঙ্গাণু ও উপনাম:</h4>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li><strong>মাইটোকন্ড্রিয়া:</strong> একে <em>"কোষের পাওয়ার হাউস"</em> বা শক্তিঘর বলা হয়। এখানে ক্রেবস চক্র ও ইলেকট্রন ট্রান্সপোর্ট চেইন ঘটে এবং ATP উৎপন্ন হয়।</li>
+                        <li><strong>ক্লোরোপ্লাস্ট:</strong> একে <em>"কোষের রান্নাঘর"</em> বলা হয়। সালোকসংশ্লেষণ প্রক্রিয়ায় শর্করা জাতীয় খাদ্য তৈরি করে।</li>
+                        <li><strong>রাইবোজোম:</strong> একে <em>"কোষের প্রোটিন ফ্যাক্টরি"</em> বলা হয়। এর প্রধান কাজ প্রোটিন সংশ্লেষণ করা।</li>
+                        <li><strong>লাইসোজোম:</strong> একে <em>"আত্মঘাতী থলিকা"</em> (Suicidal bag) বলা হয়, কারণ এটি জীবাণু ধ্বংস ও অটোফ্যাজি ঘটায়।</li>
+                        <li><strong>নিউক্লিয়াস:</strong> একে <em>"কোষের মস্তিষ্ক"</em> বা প্রাণকেন্দ্র বলা হয়।</li>
+                    </ul>
+                `
+            },
+            {
+                id: 'note-5',
+                subject: 'উচ্চতর গণিত',
+                title: 'উচ্চতর গণিত: ম্যাট্রিক্স ও নির্ণায়ক শর্টকাট নোট',
+                level: 'একাদশ-দ্বাদশ শ্রেণি (HSC)',
+                date: '২৮ নভেম্বর, ২০২৬',
+                summary: 'বিভিন্ন প্রকার ম্যাট্রিক্স, বিপরীত ম্যাট্রিক্স নির্ণয়ের কৌশল এবং নির্ণায়কের ধর্মাবলি।',
+                isCustom: false,
+                content: `
+                    <h4 class="font-bold text-lg text-slate-900 dark:text-white">১. বিশেষ ম্যাট্রিক্সসমূহ:</h4>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li><strong>অভেদক ম্যাট্রিক্স (Identity Matrix - I):</strong> যে বর্গ ম্যাট্রিক্সের প্রধান কর্ণের ভুক্তিগুলো 1 এবং বাকি সব ভুক্তি 0।</li>
+                        <li><strong>ব্যতিক্রমী ম্যাট্রিক্স (Singular Matrix):</strong> যে বর্গ ম্যাট্রিক্সের নির্ণায়কের মান শূন্য (|A| = 0), তার বিপরীত ম্যাট্রিক্স নির্ণয় করা যায় না।</li>
+                        <li><strong>প্রতিসম ম্যাট্রিক্স (Symmetric Matrix):</strong> যদি Aᵀ = A হয়।</li>
+                    </ul>
+                    <h4 class="font-bold text-lg text-slate-900 dark:text-white mt-4">২. বিপরীত ম্যাট্রিক্স (Inverse Matrix):</h4>
+                    <p class="mt-1">কোনো অব্যতিক্রমী বর্গ ম্যাট্রিক্স A এর বিপরীত ম্যাট্রিক্স: <strong>A⁻¹ = (1 / |A|) · Adj(A)</strong></p>
+                    <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">দ্রষ্টব্য: (AB)⁻¹ = B⁻¹ A⁻¹ (উল্টো ক্রম অনুসরণ করে)।</p>
+                `
+            },
+            {
+                id: 'note-6',
+                subject: 'বাংলা ও ইংরেজি',
+                title: 'বাংলা ব্যাকরণ: সমাস ও উপসর্গ মনে রাখার সহজ কৌশল',
+                level: 'নবম-দ্বাদশ শ্রেণি (SSC & HSC)',
+                date: '২৫ নভেম্বর, ২০২৬',
+                summary: 'ছয় প্রকার সমাস চেনার সহজ উপায় এবং বাংলা, তৎসম ও বিদেশি উপসর্গের তালিকা।',
+                isCustom: false,
+                content: `
+                    <h4 class="font-bold text-lg text-slate-900 dark:text-white">১. সমাস চেনার সহজ সূত্র:</h4>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li><strong>দ্বন্দ্ব সমাস:</strong> উভয় পদের অর্থ প্রাধান্য পায়। ব্যাসবাক্যে <em>ও, এবং, আর</em> থাকে (যেমন: মা-বাবা = মা ও বাবা)।</li>
+                        <li><strong>কর্মধারয় সমাস:</strong> বিশেষণ ও বিশেষ্য পদের সমাস, পরপদের অর্থ প্রধান (যেমন: নীল যে পদ্ম = নীলপদ্ম)।</li>
+                        <li><strong>তৎপুরুষ সমাস:</strong> পূর্বপদের বিভক্তি লোপ পায় এবং পরপদের অর্থ প্রধান হয় (যেমন: বিপদকে আপন্ন = বিপদাপন্ন)।</li>
+                        <li><strong>বহুব্রীহি সমাস:</strong> সমস্যমান পদগুলোর কোনোটির অর্থ না বুঝিয়ে ভিন্ন কোনো তৃতীয় অর্থ বোঝায় (যেমন: দশ আনন যার = দশানন/রাবণ)।</li>
+                        <li><strong>দ্বিগু সমাস:</strong> সমাহার বা সমষ্টি বোঝায় এবং পূর্বে সংখ্যাবাচক শব্দ থাকে (যেমন: তিন ফলের সমাহার = ত্রিফলা)।</li>
+                    </ul>
+                    <h4 class="font-bold text-lg text-slate-900 dark:text-white mt-4">২. উপসর্গের সংখ্যা:</h4>
+                    <p>খাঁটি বাংলা উপসর্গ <strong>২১টি</strong> এবং তৎসম (সংস্কৃত) উপসর্গ <strong>২০টি</strong>। উপসর্গের নিজস্ব কোনো অর্থ নেই, কিন্তু অর্থদ্যোতকতা আছে।</p>
+                `
+            }
+        ];
+
+        // Available Subjects List
+        const subjectsList = [
+            { id: 'সব বিষয়', label: 'সব বিষয়', icon: '🌟' },
+            { id: 'পদার্থবিজ্ঞান', label: 'পদার্থবিজ্ঞান', icon: '⚛️' },
+            { id: 'রসায়ন', label: 'রসায়ন', icon: '🧪' },
+            { id: 'জীববিজ্ঞান', label: 'জীববিজ্ঞান', icon: '🧬' },
+            { id: 'উচ্চতর গণিত', label: 'উচ্চতর গণিত', icon: '📐' },
+            { id: 'তথ্য ও যোগাযোগ প্রযুক্তি', label: 'তথ্য ও যোগাযোগ প্রযুক্তি', icon: '💻' },
+            { id: 'বাংলা ও ইংরেজি', label: 'বাংলা ও ইংরেজি', icon: '📖' }
+        ];
+
+        // State Management
+        let allNotes = [];
+        let selectedSubject = 'সব বিষয়';
+        let searchQuery = '';
+        let currentActiveNote = null;
+
+        // Initialize App on Window Load
+        window.onload = function () {
+            initTheme();
+            loadNotesFromStorage();
+            renderSubjectFilters();
+            renderNotes();
+            setupSearchListener();
+        };
+
+        // 2. Theme Toggle Logic (Light / Dark Mode)
+        function initTheme() {
+            const savedTheme = localStorage.getItem('study_bd_theme');
+            if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+            }
+            document.getElementById('theme-toggle').addEventListener('click', () => {
+                document.documentElement.classList.toggle('dark');
+                const isDark = document.documentElement.classList.contains('dark');
+                localStorage.setItem('study_bd_theme', isDark ? 'dark' : 'light');
+                showToast(isDark ? 'ডার্ক মোড চালু করা হয়েছে 🌙' : 'লাইট মোড চালু করা হয়েছে ☀️');
+            });
+        }
+
+        // 3. Load & Save Notes (LocalStorage + Default Notes)
+        function loadNotesFromStorage() {
+            try {
+                const customNotes = JSON.parse(localStorage.getItem('study_bd_custom_notes')) || [];
+                allNotes = [...customNotes, ...defaultNotes];
+            } catch (e) {
+                allNotes = [...defaultNotes];
+            }
+            updateTotalStats();
+        }
+
+        function updateTotalStats() {
+            const countEl = document.getElementById('total-notes-count');
+            if (countEl) {
+                countEl.textContent = toBengaliNumber(allNotes.length) + 'টি';
+            }
+        }
+
+        // Helper: Convert English digits to Bengali digits
+        function toBengaliNumber(num) {
+            const bnDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+            return num.toString().replace(/\d/g, d => bnDigits[d]);
+        }
+
+        // 4. Render Subject Filter Pills
+        function renderSubjectFilters() {
+            const container = document.getElementById('subject-filters');
+            container.innerHTML = subjectsList.map(sub => {
+                const isActive = selectedSubject === sub.id;
+                const activeClasses = isActive
+                    ? 'bg-indigo-600 text-white border-indigo-600 shadow-md'
+                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500';
+                return `
+                    <button 
+                        onclick="selectSubject('${sub.id}')" 
+                        class="px-4 py-2.5 rounded-2xl border text-sm sm:text-base font-semibold transition-all flex items-center gap-2 ${activeClasses}">
+                        <span>${sub.icon}</span>
+                        <span>${sub.label}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectSubject(subjectId) {
+            selectedSubject = subjectId;
+            renderSubjectFilters();
+            renderNotes();
+        }
+
+        // 5. Search Input Setup
+        function setupSearchListener() {
+            const searchInput = document.getElementById('search-input');
+            const clearBtn = document.getElementById('clear-search-btn');
+
+            searchInput.addEventListener('input', (e) => {
+                searchQuery = e.target.value.trim().toLowerCase();
+                if (searchQuery.length > 0) {
+                    clearBtn.classList.remove('hidden');
+                } else {
+                    clearBtn.classList.add('hidden');
+                }
+                renderNotes();
+            });
+        }
+
+        function clearSearch() {
+            const searchInput = document.getElementById('search-input');
+            searchInput.value = '';
+            searchQuery = '';
+            document.getElementById('clear-search-btn').classList.add('hidden');
+            renderNotes();
+        }
+
+        function resetFilters() {
+            selectedSubject = 'সব বিষয়';
+            clearSearch();
+            renderSubjectFilters();
+            renderNotes();
+        }
+
+        // 6. Render Filtered Study Notes Cards
+        function renderNotes() {
+            const grid = document.getElementById('notes-grid');
+            const emptyState = document.getElementById('empty-state');
+            const badge = document.getElementById('filtered-count-badge');
+
+            const filtered = allNotes.filter(note => {
+                const matchesSubject = selectedSubject === 'সব বিষয়' || note.subject === selectedSubject;
+                const matchesSearch = !searchQuery || 
+                    note.title.toLowerCase().includes(searchQuery) ||
+                    note.subject.toLowerCase().includes(searchQuery) ||
+                    note.summary.toLowerCase().includes(searchQuery) ||
+                    note.level.toLowerCase().includes(searchQuery);
+                return matchesSubject && matchesSearch;
+            });
+
+            badge.textContent = `${toBengaliNumber(filtered.length)}টি নোট`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(note => `
+                <article class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <!-- Top Badges -->
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-900">
+                                ${note.subject}
+                            </span>
+                            ${note.isCustom ? `
+                                <button onclick="deleteCustomNote('${note.id}')" title="নোটটি মুছুন" class="text-xs px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 dark:bg-rose-950/60 dark:text-rose-400 font-semibold transition-colors">
+                                    মুছুন
+                                </button>
+                            ` : `
+                                <span class="text-xs font-medium text-slate-400">${note.date}</span>
+                            `}
+                        </div>
+
+                        <!-- Level Tag -->
+                        <p class="text-xs font-semibold text-teal-600 dark:text-teal-400 mb-1.5">${note.level}</p>
+
+                        <!-- Note Title -->
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mb-2.5 leading-snug">
+                            ${note.title}
+                        </h3>
+
+                        <!-- Short Summary -->
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-5">
+                            ${note.summary}
+                        </p>
+                    </div>
+
+                    <!-- Card Action Button -->
+                    <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                        <button onclick="openReadModal('${note.id}')" class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm sm:text-base transition-colors flex items-center justify-center gap-2 shadow-sm">
+                            <span>নোট পড়ুন</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // 7. Read Note Modal Functions
+        function openReadModal(noteId) {
+            const note = allNotes.find(n => n.id === noteId);
+            if (!note) return;
+
+            currentActiveNote = note;
+            document.getElementById('modal-note-subject').textContent = note.subject;
+            document.getElementById('modal-note-level').textContent = note.level;
+            document.getElementById('modal-note-title').textContent = note.title;
+            document.getElementById('modal-note-date').textContent = `প্রকাশিত: ${note.date}`;
+            document.getElementById('modal-note-content').innerHTML = note.content;
+
+            const modal = document.getElementById('read-note-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeReadModal() {
+            const modal = document.getElementById('read-note-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+            currentActiveNote = null;
+        }
+
+        // Copy Note Text to Clipboard (Using safe fallback for iframes)
+        function copyCurrentNote() {
+            if (!currentActiveNote) return;
+            const tempDiv = document.createElement('div');
+            tempDiv.innerHTML = currentActiveNote.content;
+            const plainText = `${currentActiveNote.title}\n(${currentActiveNote.subject} - ${currentActiveNote.level})\n\n${tempDiv.innerText.trim()}\n\n— সংগৃহীত: Study Bangladesh`;
+
+            const textArea = document.createElement('textarea');
+            textArea.value = plainText;
+            document.body.appendChild(textArea);
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                showToast('নোটটি কপি করা হয়েছে! 📋');
+            } catch (err) {
+                showToast('কপি করতে সমস্যা হয়েছে ❌');
+            }
+            document.body.removeChild(textArea);
+        }
+
+        // 8. Add & Delete Custom Notes Functions
+        function openAddNoteModal() {
+            const modal = document.getElementById('add-note-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeAddNoteModal() {
+            const modal = document.getElementById('add-note-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function handleAddNoteSubmit(event) {
+            event.preventDefault();
+            const title = document.getElementById('note-title-input').value.trim();
+            const subject = document.getElementById('note-subject-input').value;
+            const level = document.getElementById('note-level-input').value.trim();
+            const summary = document.getElementById('note-summary-input').value.trim();
+            const rawContent = document.getElementById('note-content-input').value.trim();
+
+            // Convert line breaks into formatted paragraphs/bullets safely
+            const formattedHtml = rawContent
+                .split('\n')
+                .filter(line => line.trim() !== '')
+                .map(line => `<p class="mb-2">${escapeHtml(line)}</p>`)
+                .join('');
+
+            const newNote = {
+                id: 'custom-' + Date.now(),
+                subject,
+                title,
+                level,
+                date: 'আজ যোগ করা হয়েছে',
+                summary,
+                isCustom: true,
+                content: formattedHtml
+            };
+
+            try {
+                const existingCustom = JSON.parse(localStorage.getItem('study_bd_custom_notes')) || [];
+                existingCustom.unshift(newNote);
+                localStorage.setItem('study_bd_custom_notes', JSON.stringify(existingCustom));
+            } catch (e) {
+                // Fallback if storage is restricted
+            }
+
+            allNotes.unshift(newNote);
+            updateTotalStats();
+            selectedSubject = 'সব বিষয়';
+            renderSubjectFilters();
+            renderNotes();
+
+            document.getElementById('add-note-form').reset();
+            closeAddNoteModal();
+            showToast('তোমার নতুন নোটটি সফলভাবে সেভ হয়েছে! 🎉');
+        }
+
+        function deleteCustomNote(noteId) {
+            try {
+                const existingCustom = JSON.parse(localStorage.getItem('study_bd_custom_notes')) || [];
+                const updatedCustom = existingCustom.filter(n => n.id !== noteId);
+                localStorage.setItem('study_bd_custom_notes', JSON.stringify(updatedCustom));
+            } catch (e) {}
+
+            allNotes = allNotes.filter(n => n.id !== noteId);
+            updateTotalStats();
+            renderNotes();
+            showToast('নোটটি মুছে ফেলা হয়েছে 🗑️');
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // 9. Pomodoro Study Timer Logic
+        let timerSeconds = 25 * 60;
+        let timerInterval = null;
+        let isTimerRunning = false;
+        let currentTimerMode = 'study';
+
+        function setTimerMode(mode) {
+            pauseTimer();
+            currentTimerMode = mode;
+            const studyBtn = document.getElementById('btn-mode-study');
+            const breakBtn = document.getElementById('btn-mode-break');
+            const modeLabel = document.getElementById('timer-mode-label');
+
+            if (mode === 'study') {
+                timerSeconds = 25 * 60;
+                modeLabel.textContent = 'মনোযোগ দিয়ে পড়াশোনার সময় (২৫ মিনিট)';
+                studyBtn.className = 'px-4 py-1.5 rounded-xl text-sm font-semibold bg-indigo-600 text-white transition-colors';
+                breakBtn.className = 'px-4 py-1.5 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 transition-colors';
+            } else {
+                timerSeconds = 5 * 60;
+                modeLabel.textContent = 'চোখ ও মস্তিষ্ককে বিশ্রাম দেওয়ার সময় (৫ মিনিট)';
+                breakBtn.className = 'px-4 py-1.5 rounded-xl text-sm font-semibold bg-teal-600 text-white transition-colors';
+                studyBtn.className = 'px-4 py-1.5 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 transition-colors';
+            }
+            updateTimerDisplay();
+        }
+
+        function toggleTimer() {
+            if (isTimerRunning) {
+                pauseTimer();
+            } else {
+                startTimer();
+            }
+        }
+
+        function startTimer() {
+            if (isTimerRunning) return;
+            isTimerRunning = true;
+            document.getElementById('timer-start-btn').innerHTML = '<span>⏸ বিরতি দিন</span>';
+            timerInterval = setInterval(() => {
+                if (timerSeconds > 0) {
+                    timerSeconds--;
+                    updateTimerDisplay();
+                } else {
+                    pauseTimer();
+                    showToast(currentTimerMode === 'study' ? 'দারুণ! ২৫ মিনিট পড়া শেষ, এবার ৫ মিনিট বিরতি নাও 🎉' : 'বিরতি শেষ! চলো আবার পড়া শুরু করি 📚');
+                }
+            }, 1000);
+        }
+
+        function pauseTimer() {
+            isTimerRunning = false;
+            clearInterval(timerInterval);
+            document.getElementById('timer-start-btn').innerHTML = '<span>▶ শুরু করুন</span>';
+        }
+
+        function resetTimer() {
+            setTimerMode(currentTimerMode);
+        }
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(timerSeconds / 60);
+            const secs = timerSeconds % 60;
+            const formatted = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            document.getElementById('timer-display').textContent = toBengaliNumber(formatted);
+        }
+
+        // 10. Toast Notification Helper
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            const msgEl = document.getElementById('toast-message');
+            msgEl.textContent = message;
+
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+
+        // Close modals on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeReadModal();
+                closeAddNoteModal();
+            }
+        });
+    </script>
+</body>
+</html>
